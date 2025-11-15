@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apprendre l'alphabet français</title>
+    <!-- Chargement de Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chargement de la police Inter --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Appliquer la police Inter par défaut */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8; /* Un fond plus doux pour correspondre au design */
+        }
+        /* Style pour un état désactivé (quand il n'y a pas de mot) */
+        .disabled-button {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        /* Couleurs personnalisées basées sur le logo */
+        .text-seneca-blue {
+            color: #1a4d8c; /* Bleu foncé du logo */
+        }
+        .bg-seneca-blue {
+            background-color: #1a4d8c;
+        }
+        .hover\:bg-seneca-darkblue:hover {
+            background-color: #153c6d; /* Un bleu légèrement plus foncé pour le hover */
+        }
+        .border-seneca-light {
+            border-color: #b3cde0; /* Bleu clair pour les bordures */
+        }
+        .text-seneca-green {
+            color: #38a169; /* Vert pour le bouton d'épeler (peut être ajusté si souhaité) */
+        }
+        .bg-seneca-green {
+            background-color: #38a169;
+        }
+        .hover\:bg-seneca-darkgreen:hover {
+            background-color: #2f855a;
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen flex items-center justify-center p-4">
+
+    <main class="max-w-3xl w-full mx-auto">
+        
+        <!-- Carte principale de l'application --><div class="bg-white shadow-xl rounded-2xl p-6 sm:p-10 border-t-8 border-seneca-blue">
+            
+            <header class="text-center mb-8">
+                <h1 class="text-3xl sm:text-4xl font-bold text-seneca-blue">Apprendre l'alphabet et les mots français</h1>
+                <p class="text-lg text-gray-600 mt-2">Bienvenue dans votre outil d'apprentissage !</p>
+                <!-- Insertion de l'image du logo --><div class="mt-6 mb-8">
+                    <img src="seneca.png" 
+                         alt="Logo Colegio Séneca" 
+                         class="mx-auto max-h-24 w-auto"
+                         onerror="this.src='https://placehold.co/300x100/1a4d8c/ffffff?text=Logo+Colegio+S%C3%A9neca'; this.onerror=null;">
+                </div>
+            </header>
+
+            <!-- Section de texte en français --><section id="intro-text" class="bg-gray-50 p-6 rounded-lg shadow-inner mb-8 border border-gray-200">
+                <h2 class="text-2xl font-semibold text-seneca-blue mb-4">Apprendre le français</h2>
+                <div class="text-gray-700 text-justify leading-relaxed space-y-4">
+                    <p>Bienvenue ! Cette application va t'aider à apprendre des mots en français. L'alphabet français a 26 lettres, comme en anglais, mais elles se prononcent différemment.</p>
+                    <p>Regarde le mot qui s'affiche. Essaye de le lire. Ensuite, appuie sur le bouton 'Épeler' pour entendre le son de chaque lettre. C'est un bon exercice pour ton oreille.</p>
+                    <p>Quand tu es prêt, appuie sur 'Nouveau mot' pour voir un autre mot. Si tu veux revoir tous les mots, appuie sur 'Recommencer'. N'aie pas peur de te tromper. Le plus important est de pratiquer. Amuse-toi bien !</p>
+                </div>
+            </section>
+
+            <!-- Section interactive de l'application --><section id="app-container" class="bg-white p-6 sm:p-8 rounded-lg shadow-md border border-seneca-light">
+                
+                <!-- Affichage du mot --><div id="word-display" class="h-24 min-h-[6rem] flex items-center justify-center border-2 border-dashed border-seneca-blue rounded-lg mb-8 bg-blue-50">
+                    <span class="text-4xl sm:text-5xl font-bold text-seneca-blue">Bienvenue !</span>
+                </div>
+
+                <!-- Zone de message (erreurs, état) --><div id="message-area" class="text-center h-6 mb-4 text-red-600 font-medium"></div>
+
+                <!-- Panneau de contrôle des boutons --><div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    
+                    <!-- Bouton Nouveau Mot --><button id="new-word-btn" class="w-full py-3 px-5 bg-seneca-blue text-white font-semibold rounded-lg shadow-md hover:bg-seneca-darkblue transition duration-300 ease-in-out transform hover:-translate-y-1 flex items-center justify-center">
+                        Nouveau mot
+                    </button>
+                    
+                    <!-- Bouton Épeler (Deletrear) --><button id="spell-word-btn" class="w-full py-3 px-5 bg-seneca-green text-white font-semibold rounded-lg shadow-md hover:bg-seneca-darkgreen transition duration-300 ease-in-out transform hover:-translate-y-1 disabled-button flex items-center justify-center" disabled>
+                        <!-- SVG Icône de haut-parleur --><svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                          <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414z" clip-rule="evenodd" />
+                          <path d="M16.657 4.929a1 1 0 011.414 0A5.973 5.973 0 0119 10a5.973 5.973 0 01-1.929 4.071 1 1 0 01-1.414-1.414A3.971 3.971 0 0017 10c0-1.105-.448-2.108-1.343-2.828a1 1 0 010-1.414z" />
+                        </svg>
+                        <span>Épeler le mot</span>
+                    </button>
+                    
+                    <!-- Bouton Recommencer --><button id="reset-btn" class="w-full py-3 px-5 bg-gray-500 text-white font-semibold rounded-lg shadow-md hover:bg-gray-600 transition duration-300 ease-in-out transform hover:-translate-y-1 flex items-center justify-center">
+                        Recommencer
+                    </button>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Referencias a los elementos del DOM
+            const wordDisplay = document.getElementById('word-display').querySelector('span');
+            const newWordBtn = document.getElementById('new-word-btn');
+            const spellWordBtn = document.getElementById('spell-word-btn');
+            const resetBtn = document.getElementById('reset-btn');
+            const messageArea = document.getElementById('message-area');
+
+            // Lista principal de palabras
+            const masterWordList = [
+                'Bonjour', 'Merci', 'Au revoir', 'Oui', 'Non', 'S\'il vous plaît', 'Excusez-moi',
+                'Amour', 'Chat', 'Chien', 'Maison', 'École', 'Livre', 'Table', 'Chaise',
+                'Rouge', 'Vert', 'Bleu', 'Jaune', 'Noir', 'Blanc', 'Manger', 'Boire', 'Dormir',
+                'Travailler', 'Jouer', 'Famille', 'Ami', 'Frère', 'Sœur', 'Père', 'Mère',
+                'Voiture', 'Avion', 'Train', 'Bateau', 'Montagne', 'Rivière', 'Mer', 'Soleil', 'Lune',
+                'Étoile', 'Fleur', 'Arbre', 'Ordinateur', 'Musique', 'Art', 'France', 'Paris'
+            ];
+
+            let availableWords = [];
+            let currentWord = null;
+            
+            // Inicializar la síntesis de voz
+            const synth = window.speechSynthesis;
+
+            // --- Funciones principales ---
+
+            /**
+             * Mezcla un array in-place (algoritmo Fisher-Yates)
+             */
+            function shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+            }
+
+            /**
+             * Inicializa o reinicia la aplicación
+             */
+            function initializeApp() {
+                // Detener cualquier voz en curso
+                if (synth.speaking) {
+                    synth.cancel();
+                }
+
+                availableWords = [...masterWordList]; // Copiar la lista principal
+                shuffleArray(availableWords); // Mezclar la nueva lista
+                
+                currentWord = null;
+                wordDisplay.textContent = "Appuyez sur 'Nouveau mot'";
+                wordDisplay.classList.remove('text-red-600');
+                wordDisplay.classList.add('text-seneca-blue'); // Usar el color del logo
+                
+                messageArea.textContent = '';
+                
+                // Activar el botón "Nouveau mot" y desactivar "Épeler"
+                newWordBtn.disabled = false;
+                newWordBtn.classList.remove('disabled-button');
+                
+                spellWordBtn.disabled = true;
+                spellWordBtn.classList.add('disabled-button');
+            }
+
+            /**
+             * Muestra una nueva palabra
+             */
+            function getNewWord() {
+                // Si no hay más palabras disponibles
+                if (availableWords.length === 0) {
+                    wordDisplay.textContent = "Terminé !";
+                    wordDisplay.classList.remove('text-seneca-blue');
+                    wordDisplay.classList.add('text-red-600');
+                    messageArea.textContent = "Plus de mots. Appuyez sur 'Recommencer'.";
+                    
+                    // Desactivar los botones
+                    newWordBtn.disabled = true;
+                    newWordBtn.classList.add('disabled-button');
+                    spellWordBtn.disabled = true;
+                    spellWordBtn.classList.add('disabled-button');
+                    
+                    currentWord = null;
+                    return;
+                }
+
+                // Obtener una palabra de la lista
+                currentWord = availableWords.pop();
+                wordDisplay.textContent = currentWord;
+                wordDisplay.classList.add('text-seneca-blue'); // Usar el color del logo
+                wordDisplay.classList.remove('text-red-600');
+                
+                messageArea.textContent = '';
+                
+                // Activar el botón de ortografía
+                spellWordBtn.disabled = false;
+                spellWordBtn.classList.remove('disabled-button');
+            }
+
+            /**
+             * Deletrea la palabra actual
+             */
+            function spellWord() {
+                if (!currentWord) {
+                    messageArea.textContent = "Aucun mot à épeler.";
+                    return;
+                }
+
+                if (!('speechSynthesis' in window)) {
+                    messageArea.textContent = "La synthèse vocale n'est pas supportée ici.";
+                    return;
+                }
+
+                // Detener la voz anterior antes de iniciar una nueva
+                synth.cancel();
+
+                // Crear la cadena de caracteres para la ortografía (letra por letra)
+                const spelling = currentWord.split('').join(' - ');
+                
+                const utterance = new SpeechSynthesisUtterance(spelling);
+                
+                // Establecer el idioma a Francés (Francia)
+                utterance.lang = 'fr-FR'; 
+                
+                // Ralentizar un poco para una mejor audición
+                utterance.rate = 0.7;
+                
+                // Hablar
+                synth.speak(utterance);
+            }
+
+            // --- Escuchadores de eventos ---
+            
+            newWordBtn.addEventListener('click', getNewWord);
+            spellWordBtn.addEventListener('click', spellWord);
+            resetBtn.addEventListener('click', initializeApp);
+
+            // Inicializar la aplicación al cargar la página
+            initializeApp();
+        });
+    </script>
+</body>
+</html>
